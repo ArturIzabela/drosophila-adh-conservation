@@ -1,0 +1,6 @@
+short_id	species	ungapped_length	aligned_length	gap_count	gap_percentage
+Dmel	Drosophila melanogaster	256	290	34	11.724138
+Dsim	Drosophila simulans	256	290	34	11.724138
+Dsec	Drosophila sechellia	256	290	34	11.724138
+Dyak	Drosophila yakuba	256	290	34	11.724138
+Dpse	Drosophila pseudoobscura	290	290	0	0.000000

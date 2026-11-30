@@ -1,0 +1,51 @@
+{
+  "downloaded_utc": "2026-11-29T22:09:43Z",
+  "reference_gene_id": "3771877",
+  "ncbi_datasets_version": "18.9.0",
+  "requested_taxa": [
+    "Drosophila melanogaster",
+    "Drosophila simulans",
+    "Drosophila sechellia",
+    "Drosophila yakuba",
+    "Drosophila pseudoobscura"
+  ],
+  "observed_taxa": [
+    "Drosophila sechellia",
+    "Drosophila melanogaster",
+    "Drosophila pseudoobscura",
+    "Drosophila simulans",
+    "Drosophila yakuba"
+  ],
+  "source_urls": [
+    "https://www.ncbi.nlm.nih.gov/gene/3771877",
+    "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/tutorials/download-ortholog-dataset/",
+    "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/tutorials/ortholog-get-one-isoform/"
+  ],
+  "commands": [
+    "docker run --rm drosophila-adh-conservation:stage2 datasets version",
+    "docker run --rm -v \"$(pwd -W):/workspace\" drosophila-adh-conservation:stage2 datasets download gene gene-id 3771877 --ortholog 'Drosophila melanogaster,Drosophila simulans,Drosophila sechellia,Drosophila yakuba,Drosophila pseudoobscura' --include protein,product-report --filename data/raw/ncbi_adh/ncbi_adh.zip --no-progressbar",
+    "docker run --rm -v \"$(pwd -W):/workspace\" drosophila-adh-conservation:stage2 python -c \"from pathlib import Path; from zipfile import ZipFile; output = Path('data/raw/ncbi_adh'); names = ['protein.faa', 'data_report.jsonl', 'product_report.jsonl', 'dataset_catalog.json']; archive = ZipFile(output / 'ncbi_adh.zip'); [(output / name).write_bytes(archive.read('ncbi_dataset/data/' + name)) for name in names]; print('Extracted:', ', '.join(names))\""
+  ],
+  "files": [
+    {
+      "path": "data/raw/ncbi_adh/ncbi_adh.zip",
+      "sha256": "984c939c475d0de4924314b8deddcac964074658e4dac68abcb768c722424c90"
+    },
+    {
+      "path": "data/raw/ncbi_adh/protein.faa",
+      "sha256": "cb141b058fdf1e12db2232ddd3d425ffe31a7630fd8e5fa19df504007796623c"
+    },
+    {
+      "path": "data/raw/ncbi_adh/data_report.jsonl",
+      "sha256": "7c598b0b8761e61dd25bdc6bb175b2af5dab7113e8f562a6a3ab5210a00a5fa2"
+    },
+    {
+      "path": "data/raw/ncbi_adh/product_report.jsonl",
+      "sha256": "8d05bc3a8cfe177f30ba2225ed63bf24d9b4c26309bcaa8f4665ff7751a8fa37"
+    },
+    {
+      "path": "data/raw/ncbi_adh/dataset_catalog.json",
+      "sha256": "18bfea6030670a304c549b9194a6f5fee044dbb1f03802b1dbddcbdef4bc3745"
+    }
+  ]
+}

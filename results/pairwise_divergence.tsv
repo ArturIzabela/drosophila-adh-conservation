@@ -1,0 +1,6 @@
+species	Drosophila melanogaster	Drosophila simulans	Drosophila sechellia	Drosophila yakuba	Drosophila pseudoobscura
+Drosophila melanogaster	0.000000	1.171875	1.171875	2.734375	8.984375
+Drosophila simulans	1.171875	0.000000	0.000000	2.343750	9.375000
+Drosophila sechellia	1.171875	0.000000	0.000000	2.343750	9.375000
+Drosophila yakuba	2.734375	2.343750	2.343750	0.000000	8.593750
+Drosophila pseudoobscura	8.984375	9.375000	9.375000	8.593750	0.000000

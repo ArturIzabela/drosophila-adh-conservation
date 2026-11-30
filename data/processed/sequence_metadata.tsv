@@ -1,0 +1,6 @@
+species	short_id	gene_id	gene_symbol	transcript_accession	protein_accession	protein_length	source_package
+Drosophila melanogaster	Dmel	3771877	Adh	NM_001032095.2	NP_001027266.1	256	data/raw/ncbi_adh/ncbi_adh.zip
+Drosophila simulans	Dsim	6732347	LOC6732347	XM_016180148.3	XP_016024999.1	256	data/raw/ncbi_adh/ncbi_adh.zip
+Drosophila sechellia	Dsec	6611292	Adh	XM_002035803.2	XP_002035839.1	256	data/raw/ncbi_adh/ncbi_adh.zip
+Drosophila yakuba	Dyak	6528253	LOC6528253	XM_002089270.4	XP_002089306.1	256	data/raw/ncbi_adh/ncbi_adh.zip
+Drosophila pseudoobscura	Dpse	4818070	Adh	XM_001357339.4	XP_001357375.2	290	data/raw/ncbi_adh/ncbi_adh.zip
