@@ -4,7 +4,7 @@
 
 This repository contains a reproducible comparative-analysis workflow for alcohol dehydrogenase (Adh) proteins in five *Drosophila* species: *D. melanogaster*, *D. simulans*, *D. sechellia*, *D. yakuba*, and *D. pseudoobscura*. The scientific question is how conserved the selected Adh protein isoforms are and where differences occur in their multiple-sequence alignment.
 
-This is a script-based scientific workflow, not an installable Python package, web application, or long-running service. Python integrates the workflow and calculates descriptive statistics; MAFFT performs the alignment. The approved dataset has five sequences, and the checked-in alignment has 290 columns.
+This is a script-based scientific workflow, not an installable Python package, web application, or long-running service. Python integrates the workflow and calculates descriptive statistics; MAFFT performs the alignment. The approved dataset has five sequences, and the checked-in alignment has 290 columns (verified).
 
 The analysis is limited to protein sequences from an explicitly preserved NCBI ortholog set anchored at *D. melanogaster* Gene ID `3771877`. It does not perform nucleotide, codon-aware, phylogenetic, dN/dS, domain, or selection analysis. Do not describe pairwise divergence as a model-corrected evolutionary distance, or the identity heatmap as a phylogenetic tree.
 
@@ -47,7 +47,7 @@ Raw data, processed data, results, and figures are tracked in Git. There is no s
 
 - `environment.yml` defines the `drosophila-adh-conservation` Conda environment using `conda-forge` and `bioconda`.
 - Exact pins are Python 3.15.2, Biopython 1.88, pandas 3.1.1, Matplotlib 3.11.2, pytest 9.2.0, MAFFT 7.526, and NCBI Datasets CLI 18.9.0.
-- `Dockerfile` starts from `condaforge/miniforge3:latest`, creates that environment, cleans Conda caches, and sets `/workspace` as the working directory.
+- `Dockerfile` starts from `condaforge/miniforge3:26.9.4-2` pinned by its multi-architecture SHA-256 digest, creates that environment, cleans Conda caches, and sets `/workspace` as the working directory.
 - The Docker `ENTRYPOINT` wraps commands with `conda run --no-capture-output -n drosophila-adh-conservation`. Its default `CMD` only prints the Python version; it does not run the pipeline.
 - Biopython handles FASTA records, pandas handles metadata and TSV tables, and Matplotlib creates PNG figures. Matplotlib explicitly uses the non-interactive `Agg` backend before importing `pyplot`.
 - NCBI Datasets CLI is needed only to repeat network-dependent acquisition. Preparation, alignment, analysis, and tests use preserved local inputs.
@@ -155,7 +155,7 @@ docker run --rm -v "$(pwd -W):/workspace" drosophila-adh-conservation:stage2 \
   pytest -p no:cacheprovider
 ```
 
-The suite contains 14 tests. Tests are offline, use synthetic records and pytest's `tmp_path`, and exercise calculation and validation functions rather than comparing full pipeline outputs. Existing coverage includes longest-protein selection and tie-breaking, alignment integrity, identity and divergence calculations, gap-aware denominators, matrix symmetry and diagonals, site occupancy and consensus conservation, gap percentages, unequal lengths, and zero-denominator errors.
+The suite contains 14 tests (2 in `tests/test_prepare_sequences.py`, 12 in `tests/test_analyze_alignment.py`). Tests are offline, use synthetic records and pytest's `tmp_path`, and exercise calculation and validation functions rather than comparing full pipeline outputs. Existing coverage includes longest-protein selection and tie-breaking, alignment integrity, identity and divergence calculations, gap-aware denominators, matrix symmetry and diagonals, site occupancy and consensus conservation, gap percentages, unequal lengths, and zero-denominator errors.
 
 When changing these functions, add focused synthetic cases with manually calculable expected values to the corresponding existing test module. Do not introduce network calls into tests. `-p no:cacheprovider` avoids creating `.pytest_cache`; Python bytecode caches are ignored by `.gitignore`.
 
